@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gaming PC Workbench</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="3D workbench with an empty PC case, a motherboard, loose PC parts, a monitor and a power socket"></canvas>
+
+  <div id="loader" aria-hidden="true"><span>Loading the workbench…</span></div>
+
+  <nav aria-label="Camera">
+    <button type="button" data-view="bench" aria-pressed="true">Workbench</button>
+    <button type="button" data-view="parts" aria-pressed="false">Parts</button>
+    <button type="button" data-view="board" aria-pressed="false">Motherboard</button>
+    <button type="button" data-view="case" aria-pressed="false">Case</button>
+    <button type="button" data-view="monitor" aria-pressed="false">Monitor</button>
+  </nav>
+
+  <section id="flag" aria-live="polite" hidden>
+    <span>Your flag</span>
+    <code id="flag-text"></code>
+    <button type="button" id="flag-copy">Copy</button>
+    <a id="next-download" href="#" hidden>Download next challenge</a>
+  </section>
+
+  <p id="status" role="status">Loading the workbench…</p>
+  <p id="help">Drag a part to move it. Click the motherboard, case or monitor to look closer. Drag empty space to look around, scroll or pinch to zoom.</p>
+  <div id="tip" hidden></div>
+
+  <noscript>This challenge needs JavaScript and WebGL.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
