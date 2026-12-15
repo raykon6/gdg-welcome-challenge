@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "GDG WEEK CTF Gate 1: Gaming PC Workbench welcome challenge",
-  "main": "server.js",
+  "main": "dev-server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node dev-server.js"
   },
   "engines": {
     "node": ">=20"

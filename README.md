@@ -31,7 +31,7 @@ start without it.
 ### Local (Node 20+)
 
 ```
-node --env-file=.env server.js
+node --env-file=.env dev-server.js
 ```
 
 Open <http://localhost:8080>. `.env` holds `FLAG=...` for local testing only
@@ -41,8 +41,8 @@ in git, add `.env` to a `.gitignore`).
 Without `.env`:
 
 ```
-FLAG='flag{your_flag_here}' node server.js        # bash
-$env:FLAG='flag{your_flag_here}'; node server.js  # PowerShell
+FLAG='flag{your_flag_here}' node dev-server.js        # bash
+$env:FLAG='flag{your_flag_here}'; node dev-server.js  # PowerShell
 ```
 
 `PORT` defaults to `8080`.
