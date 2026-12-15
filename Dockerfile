@@ -1,6 +1,7 @@
 FROM node:24-alpine
 WORKDIR /app
 COPY server.js ./
+COPY lib/ ./lib/
 COPY public/ ./public/
 COPY private/ ./private/
 USER node

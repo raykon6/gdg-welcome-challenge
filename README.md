@@ -12,6 +12,17 @@ accessibility-key trick** — right there on the monitor screen.
 
 ---
 
+## Hosting on Vercel (GDG WEEK CTF)
+
+The hosted version runs on Vercel with no build step:
+
+- `public/` is served as static files (`vercel.json` -> `outputDirectory`).
+- `api/boot.js`, `api/recovery.js`, `api/system.js`, `api/login.js` and `api/next.js` are
+  serverless functions that call the same logic as the local server (`lib/game.js`).
+- `/download/next` is rewritten to `api/next.js`. `private/` is bundled into the functions
+  (`includeFiles`) and is never served statically.
+- Set **FLAG** in Vercel -> Project -> Settings -> Environment Variables. It is never committed.
+
 ## Run it
 
 The flag is supplied with the `FLAG` environment variable — the server refuses to
