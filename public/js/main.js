@@ -608,10 +608,12 @@ async function serverBoot() {
 }
 
 /** Call a puzzle endpoint with the current session, refreshing it if the server
- *  rotates the token. Returns the parsed body ({} if the request failed). */
+ *  rotates the token. Returns the parsed body; throws if no reply came back. */
 async function serverCall(path, extra) {
   const res = await post(path, { session, ...extra });
-  if (res && res.session) session = res.session;
+  // No reply (network error, timeout, non-JSON): let the console say so instead of printing nothing.
+  if (!res) throw new Error('No response from ' + path);
+  if (res.session) session = res.session;
   return res || {};
 }
 
@@ -621,7 +623,7 @@ async function post(path, payload) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(20000),
     });
     return await response.json();
   } catch (error) {

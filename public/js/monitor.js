@@ -255,7 +255,7 @@ export function createMonitor() {
     let y = top;
     for (const ln of shown) { c.fillText(ln, 20, y); y += lh; }
     const promptStr = st === 'reccmd' ? REC_PROMPT : SYS_PROMPT;
-    const current = promptStr + termInput;
+    const current = busy ? '' : promptStr + termInput;
     c.fillText(current, 20, y);
     if (cursorOn) {
       const w = c.measureText(current).width;
@@ -402,7 +402,7 @@ export function createMonitor() {
       (d.lines || []).forEach((line) => termLines.push(line));
       if (d.replaced) utilmanReplaced = true;
     } catch {
-      termLines.push('The recovery console is not responding.');
+      termLines.push('The recovery console is not responding. Run the command again.');
     }
     busy = false;
     paint();
@@ -428,7 +428,7 @@ export function createMonitor() {
       (d.lines || []).forEach((line) => termLines.push(line));
       if (d.flag) { busy = false; solve(d.flag, d); return; }
     } catch {
-      termLines.push('The shell is not responding.');
+      termLines.push('The shell is not responding. Run the command again.');
     }
     busy = false;
     paint();
@@ -438,12 +438,15 @@ export function createMonitor() {
     const pw = pwInput;
     busy = true;
     paint();
+    let offline = false;
     try {
       const d = await api.actions.login(pw);
       if (d.ok && d.flag) { busy = false; solve(d.flag, d); return; }
-    } catch { /* fall through to the error hint */ }
+    } catch { offline = true; }
     busy = false;
-    lockError = utilmanReplaced
+    lockError = offline
+      ? 'Could not reach the sign-in service. Try again.'
+      : utilmanReplaced
       ? 'That is not the password you set.'
       : 'The password is incorrect. You will need another way in.';
     pwInput = '';
